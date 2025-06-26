@@ -83,6 +83,11 @@ contract TokenggAVAX is Initializable, ERC4626Upgradeable, BaseUpgradeable {
 		rewardsCycleEnd = (block.timestamp.safeCastTo32() / rewardsCycleLength) * rewardsCycleLength;
 	}
 
+	function reinitialize(ERC20 asset) public reinitializer(2) {
+		version = 2;
+		__ERC4626Upgradeable_init(asset, "Hypha Staked AVAX", "stAVAX");
+	}
+
 	/// @notice only accept AVAX via fallback from the WAVAX contract
 	receive() external payable {
 		require(msg.sender == address(asset));
